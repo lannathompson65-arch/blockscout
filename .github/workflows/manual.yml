@@ -1,0 +1,26 @@
+name: Manual
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: false
+        default: 'staging'
+
+permissions:
+  contents: read
+
+jobs:
+  manual-run:
+    name: Manual Run
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display run info
+        run: |
+          echo "Running manual workflow"
+          echo "Environment: ${{ github.event.inputs.environment }}"
